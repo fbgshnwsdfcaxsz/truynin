@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://gzpmeidzfwxhpirymgcz.supabase.co wss://gzpmeidzfwxhpirymgcz.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Log in · Truynin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+<div class="auth-page">
+  <aside class="auth-aside">
+    <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+    <blockquote>Your cases, deadlines and drafts are where you left them.</blockquote>
+    <p class="foot">Truynin is software for lawyers. It does not provide legal advice.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+      <span class="muted">New to Truynin? <a href="signup.html">Create an account</a></span>
+    </div>
+
+    <form class="auth-form" id="loginForm" novalidate>
+      <h1>Log in</h1>
+      <p class="sub">Enter the email and password you signed up with.</p>
+      <div class="alert" id="alert" hidden></div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required autofocus>
+      </div>
+      <div class="field">
+        <div class="row"><label for="password">Password</label><a href="forgot-password.html">Forgot password?</a></div>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-toggle="password" aria-controls="password">Show</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="submit">Log in</button>
+      <p class="auth-switch hidden" id="resendWrap">Didn’t get the confirmation email? <button type="button" class="link-btn" id="resend">Send it again</button></p>
+      <p class="auth-switch">Don’t have an account? <a href="signup.html">Create one</a></p>
+    </form>
+  </main>
+</div>
+<script src="js/vendor/supabase-2.120.1.js"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-pages.js"></script>
+</body>
+</html>

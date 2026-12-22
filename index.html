@@ -2,278 +2,215 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Truynin — AI agents &amp; case management for lawyers</title>
-  <meta name="description" content="Truynin gives lawyers a team of AI agents for research, drafting, document review and deadlines, plus one organized workspace for every case.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Truynin: case management and AI agents for lawyers</title>
+  <meta name="description" content="Truynin keeps every matter, deadline and document in one place, with AI agents that draft letters, summarize documents and docket dates from court orders.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<nav class="site-nav">
+<header class="site-header" id="siteHeader">
   <div class="container">
-    <a href="index.html" class="logo"><span class="logo-mark">T</span> Truynin</a>
-    <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#agents">AI Agents</a>
-      <a href="#features">Case Management</a>
-      <a href="#how">How it works</a>
+    <a href="index.html" class="brand" aria-label="Truynin home"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#agents">AI agents</a>
+      <a href="#security">Security</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="app.html" class="btn btn-primary btn-sm">Try the demo</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-quiet">Log in</a>
+      <a href="signup.html" class="btn btn-primary">Create account</a>
     </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <div>
-      <span class="eyebrow">⚖️ Built for law firms &amp; solo practitioners</span>
-      <h1>Your AI legal team, <em>and every case</em> in perfect order.</h1>
-      <p class="lead">Truynin pairs you with specialized AI agents that research, draft, review documents and track deadlines — all working inside one organized workspace for your cases, clients and calendar.</p>
-      <div class="hero-actions">
-        <a href="app.html" class="btn btn-primary btn-lg">Open the free demo →</a>
-        <a href="#agents" class="btn btn-ghost-light btn-lg">Meet the agents</a>
-      </div>
-      <div class="hero-trust">
-        <span>No credit card</span>
-        <span>Your data stays in your browser</span>
-        <span>Set up in 2 minutes</span>
-      </div>
-    </div>
-    <div class="mock" aria-hidden="true">
-      <div class="mock-bar"><i></i><i></i><i></i></div>
-      <div class="mock-body">
-        <div class="mock-msg user">Find every deadline in the scheduling order and add them to Henderson v. Apex.</div>
-        <div class="mock-msg agent">
-          <span class="mock-agent-tag">📅 DEADLINE AGENT</span>
-          I found <b>4 deadlines</b> and added them to the case calendar:<br>
-          • Expert disclosures — <b>Feb 14</b><br>
-          • Discovery cutoff — <b>Mar 3</b><br>
-          • Dispositive motions — <b>Apr 7</b><br>
-          • Pretrial conference — <b>May 19</b>
-        </div>
-        <div class="mock-msg user">Draft a meet-and-confer letter about their late document production.</div>
-        <div class="mock-msg agent">
-          <span class="mock-agent-tag">✍️ DRAFTING AGENT</span>
-          Draft ready (1 page). I cited the Feb 1 request and proposed a 7-day cure period.
-          <div class="mock-chips" style="margin-top:8px"><span class="badge badge-gold">Saved to case notes</span><span class="badge badge-status">Discovery</span></div>
-        </div>
-      </div>
-    </div>
+    <button class="btn btn-secondary btn-sm nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteHeader">Menu</button>
   </div>
 </header>
 
-<section class="block alt" id="agents">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">AI Agents</span>
-      <h2>Six specialists. Zero billable hours lost.</h2>
-      <p>Each Truynin agent is tuned for one part of legal work and reads the context of the case you're in — parties, court, deadlines and notes.</p>
-    </div>
-    <div class="grid-3">
-      <article class="agent-card">
-        <div class="agent-icon">🔎</div>
-        <h3>Research Agent</h3>
-        <p>Builds research plans and issue outlines for your matter.</p>
-        <ul><li>Issue spotting from case facts</li><li>Elements &amp; defenses checklists</li><li>Search strategies for case law</li></ul>
-      </article>
-      <article class="agent-card">
-        <div class="agent-icon">✍️</div>
-        <h3>Drafting Agent</h3>
-        <p>First drafts of letters, motions and client updates in seconds.</p>
-        <ul><li>Demand &amp; meet-and-confer letters</li><li>Motion outlines</li><li>Client status updates</li></ul>
-      </article>
-      <article class="agent-card">
-        <div class="agent-icon">📄</div>
-        <h3>Document Review Agent</h3>
-        <p>Summarizes long documents and flags what matters.</p>
-        <ul><li>Key-sentence summaries</li><li>Parties, dates &amp; amounts extracted</li><li>Risky clause flags</li></ul>
-      </article>
-      <article class="agent-card">
-        <div class="agent-icon">📅</div>
-        <h3>Deadline Agent</h3>
-        <p>Reads orders and correspondence and docks every date.</p>
-        <ul><li>Date extraction from any text</li><li>Adds deadlines to the case</li><li>Overdue &amp; upcoming alerts</li></ul>
-      </article>
-      <article class="agent-card">
-        <div class="agent-icon">🗂️</div>
-        <h3>Intake Agent</h3>
-        <p>Turns messy client notes into a structured new case.</p>
-        <ul><li>Detects client, opposing party, area</li><li>Suggests priority</li><li>Creates the case file for you</li></ul>
-      </article>
-      <article class="agent-card">
-        <div class="agent-icon">💼</div>
-        <h3>Billing Agent</h3>
-        <p>Keeps time entries clean and invoices ready.</p>
-        <ul><li>Logs time with narratives</li><li>Per-case hour &amp; fee summaries</li><li>Pre-bill review lists</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="features">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Case Management</span>
-      <h2>Every matter, organized the way lawyers think</h2>
-      <p>Truynin keeps clients, deadlines, tasks, notes and documents together so nothing slips through the cracks.</p>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-text">
-        <h3>A pipeline view of your caseload</h3>
-        <p>Move matters from intake to closed on a drag-and-drop board, or switch to a searchable table filtered by status, practice area and priority.</p>
-        <ul class="check-list">
-          <li>Kanban board and list views</li>
-          <li>Priority color-coding</li>
-          <li>Instant search across clients and case numbers</li>
-        </ul>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="overline">For solo attorneys and small firms</div>
+        <h1>Every case organized. The first draft already written.</h1>
+        <p class="lead">Truynin is a case management workspace for lawyers. Keep matters, deadlines, tasks and documents in one place, and hand routine work to AI agents that read the case file before they answer.</p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg">Create a free account</a>
+          <a href="#product" class="btn btn-secondary btn-lg">See how it works</a>
+        </div>
+        <p class="hero-note">14-day free trial. No card required.</p>
       </div>
-      <div class="feature-visual">
-        <div class="fv-kanban">
-          <div class="fv-col"><h5>Intake</h5><div class="fv-card">Rivera — Wrongful Termination</div><div class="fv-card">Okafor Estate Plan</div></div>
-          <div class="fv-col"><h5>Discovery</h5><div class="fv-card">Henderson v. Apex</div><div class="fv-card">Liu Trademark Dispute</div></div>
-          <div class="fv-col"><h5>Trial</h5><div class="fv-card">State v. Morales</div></div>
+
+      <figure class="preview" aria-label="Example of the Truynin workspace">
+        <div class="preview-top"><strong>Henderson v. Apex Logistics</strong><span class="badge badge-accent">Discovery</span></div>
+        <div class="preview-row"><span class="preview-date">Dec 22</span><div><div class="preview-title">Discovery responses due</div><div class="preview-sub">Filing · in 4 days</div></div><span class="badge badge-medium">Due soon</span></div>
+        <div class="preview-row"><span class="preview-date">Dec 29</span><div><div class="preview-title">Deposition of HR manager</div><div class="preview-sub">Meeting · in 11 days</div></div><span class="badge">Scheduled</span></div>
+        <div class="preview-row"><span class="preview-date">Jan 25</span><div><div class="preview-title">Discovery cutoff</div><div class="preview-sub">Filing · in 38 days</div></div><span class="badge">Scheduled</span></div>
+        <div class="preview-agent">
+          <div class="who">Deadline agent</div>
+          Found 3 dates in “Scheduling Order.pdf” and added them to this case.
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="product">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Truynin does</h2>
+        <p>Three things, done properly: a clear record of every matter, a calendar you can trust, and assistants for the work that eats your evenings.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">01</span>
+          <h3>Organizes your caseload</h3>
+          <p>Each matter has its client, opposing party, court, status and priority, plus its own tasks, notes, documents and time entries. Track matters as a list or a board from intake to closed.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">02</span>
+          <h3>Keeps deadlines in view</h3>
+          <p>Hearings, filings and meetings from every case appear on one calendar. The overview page lists what's overdue and what's due this week.</p>
+        </div>
+        <div class="pillar">
+          <span class="num">03</span>
+          <h3>Drafts the routine work</h3>
+          <p>AI agents write first drafts, summarize documents, pull dates out of court orders and log your time. Every result is a draft you review, edit and save to the file.</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature-row reverse">
-      <div class="feature-text">
-        <h3>Deadlines you can't miss</h3>
-        <p>A firm-wide calendar shows hearings, filings and meetings across every case, with overdue and due-soon items surfaced on your dashboard.</p>
-        <ul class="check-list">
-          <li>Month calendar across all matters</li>
-          <li>Hearing, filing, meeting &amp; other types</li>
-          <li>Upcoming-deadline digest on the dashboard</li>
-        </ul>
+  <section class="section white" id="agents">
+    <div class="container">
+      <div class="section-head">
+        <h2>The AI agents</h2>
+        <p>Choose a case and an agent. The agent uses that case's facts, parties, deadlines and documents, so you don't have to re-explain the matter each time.</p>
       </div>
-      <div class="feature-visual">
-        <div class="fv-card"><span>⚖️ Motion hearing — State v. Morales</span><span class="badge badge-high">Tomorrow</span></div>
-        <div class="fv-card"><span>📨 Discovery responses due — Henderson</span><span class="badge badge-medium">In 4 days</span></div>
-        <div class="fv-card"><span>🤝 Client meeting — Okafor</span><span class="badge badge-low">Next week</span></div>
-        <div class="fv-card"><span>📁 File answer — Liu Trademark</span><span class="badge badge-status">Jan 28</span></div>
-      </div>
+      <table class="agent-table">
+        <thead><tr><th scope="col">Agent</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><div class="name">Research</div></td><td>Breaks the facts into legal issues, lists the elements to prove and the defenses to expect, and suggests search queries for case law.<div class="example">“Outline the key issues in this case.”</div></td></tr>
+          <tr><td><div class="name">Drafting</div></td><td>Writes first drafts of demand letters, meet-and-confer letters, motion outlines, engagement letters and client updates, filled in from the case file.<div class="example">“Draft a meet-and-confer letter about late production.”</div></td></tr>
+          <tr><td><div class="name">Document review</div></td><td>Summarizes a contract, order or letter, extracts the parties, dates and amounts, and flags clauses such as indemnification, arbitration and auto-renewal.<div class="example">“Summarize the latest document.”</div></td></tr>
+          <tr><td><div class="name">Deadlines</div></td><td>Reads pasted orders or emails, finds every date and adds each one to the case as a hearing, filing or meeting.<div class="example">“Expert disclosures are due February 14, 2027…”</div></td></tr>
+          <tr><td><div class="name">Intake</div></td><td>Turns notes from a client call into a new case, with client, opposing party, practice area and priority already filled in.<div class="example">“Call with Jordan Blake. Rear-ended by a truck owned by…”</div></td></tr>
+          <tr><td><div class="name">Billing</div></td><td>Logs time from a plain sentence, totals hours and fees by case, and points out vague entries before you send an invoice.<div class="example">“Log 1.5 hours drafting discovery responses.”</div></td></tr>
+        </tbody>
+      </table>
     </div>
+  </section>
 
-    <div class="feature-row">
-      <div class="feature-text">
-        <h3>The whole file in one place</h3>
-        <p>Notes, tasks, documents and an automatic activity timeline live inside each case. Save any agent output straight to the file.</p>
-        <ul class="check-list">
-          <li>Task checklists per matter</li>
-          <li>Notes &amp; document text with AI summaries</li>
-          <li>Export your data as JSON anytime</li>
-        </ul>
-      </div>
-      <div class="feature-visual">
-        <div class="fv-card"><span>☑ Serve second set of interrogatories</span><span class="badge">Task</span></div>
-        <div class="fv-card"><span>📝 Call notes — client confirmed timeline</span><span class="badge">Note</span></div>
-        <div class="fv-card"><span>📄 Employment Agreement.pdf — summarized</span><span class="badge badge-gold">AI</span></div>
-        <div class="fv-card"><span>🕒 Status changed to Discovery</span><span class="badge">Timeline</span></div>
-      </div>
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head"><h2>How it works</h2></div>
+      <ol class="steps">
+        <li><h3>Create your account</h3><p>Sign up with your email and confirm it. Your workspace is private to you.</p></li>
+        <li><h3>Add a matter</h3><p>Fill in the case details, or paste intake notes and let the Intake agent create it.</p></li>
+        <li><h3>Add the file</h3><p>Paste or upload documents and add deadlines and tasks. Agents read all of it.</p></li>
+        <li><h3>Review and save</h3><p>Ask an agent for a draft, check it, then save it to the case notes in one click.</p></li>
+      </ol>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="stats-band">
-  <div class="container">
-    <div><strong>6</strong><span>specialized legal agents</span></div>
-    <div><strong>9 hrs</strong><span>saved per lawyer, per week*</span></div>
-    <div><strong>0</strong><span>missed deadlines is the goal</span></div>
-    <div><strong>1</strong><span>workspace for every case</span></div>
-  </div>
-</section>
-
-<section class="block alt" id="how">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">How it works</span>
-      <h2>From intake to resolution in four steps</h2>
+  <section class="section white" id="security">
+    <div class="container split">
+      <div>
+        <h2>How your data is protected</h2>
+        <p class="lead">Client files are confidential. Truynin is built so that only you can open your workspace.</p>
+        <a href="signup.html" class="btn btn-secondary">Create an account</a>
+      </div>
+      <ul class="facts">
+        <li><strong>Accounts</strong><span>Email and password sign-in through Supabase Auth. Passwords are hashed with bcrypt and never stored in plain text. You confirm your email before you can sign in.</span></li>
+        <li><strong>Access control</strong><span>Each case is stored with its owner's ID. The database enforces row-level security, so no other user can read or change your cases, even through the API.</span></li>
+        <li><strong>In transit</strong><span>All traffic between your browser and the database is encrypted with HTTPS.</span></li>
+        <li><strong>AI processing</strong><span>When you run an agent, the selected case and your message are sent over HTTPS to Anthropic's Claude API to write the answer. Nothing is sent until you run an agent.</span></li>
+        <li><strong>Your data, your copy</strong><span>Export every case as a JSON file at any time from Account settings.</span></li>
+      </ul>
     </div>
-    <div class="steps">
-      <div class="step"><h4>Open a case</h4><p>Create a matter manually or paste client notes and let the Intake Agent build it.</p></div>
-      <div class="step"><h4>Load the facts</h4><p>Add documents, notes and parties. Every agent reads this context.</p></div>
-      <div class="step"><h4>Delegate to agents</h4><p>Ask for research outlines, drafts, summaries and deadline extraction.</p></div>
-      <div class="step"><h4>Review &amp; file</h4><p>You stay in control: review, edit and save results to the case file.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="block" id="pricing">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Pricing</span>
-      <h2>Simple plans for every practice</h2>
-      <p>Start free with the demo. Upgrade when your firm is ready.</p>
-      <div class="billing-toggle" role="group" aria-label="Billing period">
-        <button class="active" data-billing="monthly">Monthly</button>
-        <button data-billing="yearly">Yearly (save 20%)</button>
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pricing</h2>
+        <p>Every account starts with a 14-day free trial of Solo. No card required. Afterwards, stay on Free or pick a paid plan, and cancel any time.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="for">A few matters</div>
+          <div class="price">$0</div>
+          <div class="per">no time limit</div>
+          <ul><li>Up to 3 open cases</li><li>10 AI agent runs a month</li><li>Calendar, tasks and time tracking</li><li>JSON export</li></ul>
+          <a href="signup.html" class="btn btn-secondary btn-block">Create a free account</a>
+        </div>
+        <div class="plan recommended">
+          <div class="tag">Most popular</div>
+          <h3>Solo</h3>
+          <div class="for">One attorney</div>
+          <div class="price">$49</div>
+          <div class="per">per month, or $490 a year</div>
+          <ul><li>Up to 50 open cases</li><li>300 AI agent runs a month</li><li>All six AI agents, powered by Claude</li><li>Email support</li></ul>
+          <a href="signup.html" class="btn btn-primary btn-block">Start 14-day free trial</a>
+        </div>
+        <div class="plan">
+          <h3>Pro</h3>
+          <div class="for">Busy practices</div>
+          <div class="price">$99</div>
+          <div class="per">per month, or $990 a year</div>
+          <ul><li>Unlimited cases</li><li>1,000 AI agent runs a month</li><li>All six AI agents, powered by Claude</li><li>Priority support</li></ul>
+          <a href="signup.html" class="btn btn-secondary btn-block">Start 14-day free trial</a>
+        </div>
+      </div>
+      <p class="muted small plans-note">Prices in USD. Payments are handled by Stripe. Need several seats or one invoice for your firm? Contact us.</p>
+    </div>
+  </section>
+
+  <section class="section white" id="faq">
+    <div class="narrow">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        <details><summary>Does Truynin give legal advice?</summary><p>No. Truynin is software for lawyers. Agent output is a starting draft, and a licensed attorney must review it before it is relied on or sent to anyone.</p></details>
+        <details><summary>Who can see my cases?</summary><p>Only you. Every case is tied to your account, and the database refuses requests for cases that belong to someone else.</p></details>
+        <details><summary>Do the AI agents send my case text to a third party?</summary><p>Only when you run an agent. The case you selected and your message go to Anthropic's Claude API, which writes the answer. If you choose no case, only your message is sent.</p></details>
+        <details><summary>What counts as an AI agent run?</summary><p>Each message you send to an agent is one run. Your plan includes a number of runs each calendar month: 10 on Free, 300 on Solo and 1,000 on Pro. If you run out, the agents fall back to a basic built-in assistant until next month or until you upgrade.</p></details>
+        <details><summary>What happens if I cancel or downgrade?</summary><p>You keep every case. On the Free plan you can still open, edit and export all of them; you just can't have more than 3 open cases at once.</p></details>
+        <details><summary>Which practice areas are supported?</summary><p>Litigation, employment, family, criminal defense, corporate, real estate, intellectual property, immigration, estate planning and personal injury.</p></details>
+        <details><summary>I forgot my password. What do I do?</summary><p>Use “Forgot password?” on the log-in page. We'll email you a link to set a new one.</p></details>
+        <details><summary>Can I take my data with me?</summary><p>Yes. Account settings has an export button that downloads all of your cases, deadlines, tasks, notes, documents and time entries as one JSON file.</p></details>
       </div>
     </div>
-    <div class="grid-3">
-      <div class="price-card">
-        <h3>Solo</h3>
-        <p class="muted">For independent attorneys.</p>
-        <div class="price"><span data-monthly="49" data-yearly="39">$49</span><small>/user/mo</small></div>
-        <ul class="check-list"><li>Up to 50 active cases</li><li>All 6 AI agents</li><li>Calendar &amp; task tracking</li><li>Email support</li></ul>
-        <a href="app.html" class="btn btn-ghost">Start with the demo</a>
-      </div>
-      <div class="price-card featured">
-        <h3>Firm</h3>
-        <p class="muted">For growing teams.</p>
-        <div class="price"><span data-monthly="89" data-yearly="71">$89</span><small>/user/mo</small></div>
-        <ul class="check-list"><li>Unlimited cases</li><li>Shared firm calendar</li><li>Team assignments &amp; roles</li><li>Billing &amp; time reports</li><li>Priority support</li></ul>
-        <a href="app.html" class="btn btn-primary">Start with the demo</a>
-      </div>
-      <div class="price-card">
-        <h3>Enterprise</h3>
-        <p class="muted">For large firms &amp; legal departments.</p>
-        <div class="price">Custom</div>
-        <ul class="check-list"><li>SSO &amp; audit logs</li><li>Private model deployment</li><li>Custom agents &amp; integrations</li><li>Dedicated success manager</li></ul>
-        <a href="#faq" class="btn btn-ghost">Contact sales</a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="block alt" id="faq">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">FAQ</span>
-      <h2>Questions lawyers ask us</h2>
+  <section class="cta">
+    <div class="container">
+      <div>
+        <h2>Bring your next matter into Truynin.</h2>
+        <p>Creating an account takes about a minute.</p>
+      </div>
+      <a href="signup.html" class="btn btn-secondary btn-lg">Create a free account</a>
     </div>
-    <div class="faq">
-      <div class="faq-item"><button class="faq-q">Does Truynin replace my legal judgment?</button><div class="faq-a"><p>No. Agents produce drafts, outlines and summaries to speed you up. Every output should be reviewed by a licensed attorney before it is relied on or sent to anyone.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Where is my case data stored?</button><div class="faq-a"><p>In this demo, everything is stored only in your browser's local storage — nothing is sent to a server. You can export or reset your data at any time from the workspace.</p></div></div>
-      <div class="faq-item"><button class="faq-q">What about client confidentiality?</button><div class="faq-a"><p>Because the demo runs entirely in your browser, no client information leaves your device. Production deployments are designed to support private models and firm-controlled storage.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Which practice areas are supported?</button><div class="faq-a"><p>Litigation, employment, family, criminal defense, corporate, real estate, IP, immigration, estate planning and personal injury are built in — and you can use any custom label.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Can the agents use a real AI model?</button><div class="faq-a"><p>The demo agents run on built-in rules so it works offline with no API key. The agent layer is isolated in one file so it can be connected to a large language model in a production version.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band">
-  <div class="container">
-    <h2>Give your practice an AI team today.</h2>
-    <p>Sample cases are preloaded so you can explore every agent in under a minute.</p>
-    <a href="app.html" class="btn btn-primary btn-lg">Launch the Truynin workspace →</a>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer class="site-footer">
   <div class="container">
-    <div>
-      <a href="index.html" class="logo" style="margin-bottom:.8rem"><span class="logo-mark">T</span> Truynin</a>
-      <p>AI agents and case management for modern law practices.</p>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+        <p class="footer-tagline">Case management and AI agents for lawyers.</p>
+      </div>
+      <div><h4>Product</h4><a href="#product">Overview</a><a href="#agents">AI agents</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Company</h4><a href="#security">Security</a><a href="#faq">FAQ</a></div>
+      <div><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot-password.html">Reset password</a></div>
     </div>
-    <div><h5>Product</h5><a href="#agents">AI Agents</a><a href="#features">Case Management</a><a href="#pricing">Pricing</a><a href="app.html">Demo</a></div>
-    <div><h5>Resources</h5><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
-    <div><h5>Legal</h5><a href="#faq">Privacy</a><a href="#faq">Terms</a></div>
-    <div class="footer-bottom">
-      © <span id="year"></span> Truynin. Truynin is not a law firm and does not provide legal advice. AI output must be reviewed by a licensed attorney. *Illustrative estimate.
-    </div>
+    <p class="footer-legal">© <span id="year">2026</span> Truynin. Truynin is not a law firm and does not provide legal advice.</p>
   </div>
 </footer>
 

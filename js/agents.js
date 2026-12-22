@@ -142,7 +142,7 @@ const Agents = (function () {
   // ---------- Agents ----------
   const list = [
     {
-      id: 'research', name: 'Research Agent', icon: '🔎', color: '#e6eefc',
+      id: 'research', name: 'Research Agent',
       desc: 'Issue outlines, elements, defenses and search strategies.',
       suggestions: ['Outline the key legal issues in this case', 'What defenses should we anticipate?', 'Give me search queries for case law'],
       run(input, c) {
@@ -163,7 +163,7 @@ const Agents = (function () {
       }
     },
     {
-      id: 'drafting', name: 'Drafting Agent', icon: '✍️', color: '#f7efd6',
+      id: 'drafting', name: 'Drafting Agent',
       desc: 'Demand letters, meet-and-confer letters, motion outlines, client updates.',
       suggestions: ['Draft a demand letter', 'Draft a meet-and-confer letter about late discovery', 'Outline a motion', 'Write a client status update'],
       run(input, c) {
@@ -194,7 +194,7 @@ const Agents = (function () {
       }
     },
     {
-      id: 'review', name: 'Document Review Agent', icon: '📄', color: '#e3f6ee',
+      id: 'review', name: 'Document Review Agent',
       desc: 'Paste a contract, order or letter — get a summary, key terms and risk flags.',
       suggestions: ['Summarize the latest document in this case', 'Paste a contract clause to review…'],
       run(input, c) {
@@ -221,7 +221,7 @@ const Agents = (function () {
       }
     },
     {
-      id: 'deadline', name: 'Deadline Agent', icon: '📅', color: '#fde8e8',
+      id: 'deadline', name: 'Deadline Agent',
       desc: 'Extracts dates from orders & emails and dockets them to the case.',
       suggestions: ['What\'s due this week?', 'Paste a scheduling order…', 'Show overdue deadlines'],
       run(input, c) {
@@ -241,12 +241,12 @@ const Agents = (function () {
         else { sel = pool.filter(d => daysUntil(d.date) >= -30).slice(0, 10); head = 'Upcoming deadlines'; }
         sel.sort((a, b) => a.date.localeCompare(b.date));
         const scope = c ? ` for ${c.title}` : ' across all cases';
-        if (!sel.length) return { text: `**${head}${scope}:** none. ✅\n\nTip: paste a court order, scheduling notice or email and I'll pull out every date and docket it.`, actions: [] };
+        if (!sel.length) return { text: `**${head}${scope}:** none.\n\nTip: paste a court order, scheduling notice or email and I'll pull out every date and docket it.`, actions: [] };
         return { text: `**${head}${scope}**\n\n${sel.map(d => `• **${fmtDate(d.date)}** (${rel(daysUntil(d.date))}) — ${d.title}${c ? '' : ' · ' + d.caseTitle}`).join('\n')}`, actions: [] };
       }
     },
     {
-      id: 'intake', name: 'Intake Agent', icon: '🗂️', color: '#efe6fc', noCase: true,
+      id: 'intake', name: 'Intake Agent', noCase: true,
       desc: 'Turns raw client notes into a structured new case file.',
       suggestions: ['Paste intake notes from a client call…'],
       run(input) {
@@ -285,7 +285,7 @@ const Agents = (function () {
       }
     },
     {
-      id: 'billing', name: 'Billing Agent', icon: '💼', color: '#e8f1f3',
+      id: 'billing', name: 'Billing Agent',
       desc: 'Log time in plain English and get hour/fee summaries.',
       suggestions: ['Log 1.5 hours drafting discovery responses', 'Summarize billable time', 'Pre-bill review'],
       run(input, c) {
@@ -314,7 +314,7 @@ const Agents = (function () {
             if (e.hours >= 6) flags.push(`• ${x.title}: ${e.hours} h on ${fmtDate(e.date)} — consider splitting into task-level entries`);
             if (/review(ed)? (file|email)s?$/i.test(e.desc)) flags.push(`• ${x.title}: “${e.desc}” — specify what was reviewed and why`);
           }));
-          return { text: `**Pre-bill review**${c ? ' — ' + c.title : ''}\n\n${flags.length ? flags.join('\n') : '• All entries look billing-ready. ✅'}`, actions: [] };
+          return { text: `**Pre-bill review**${c ? ' — ' + c.title : ''}\n\n${flags.length ? flags.join('\n') : '• All entries look billing-ready.'}`, actions: [] };
         }
         if (!rows.length) return { text: `No time logged${c ? ' for ' + c.title : ''} yet. Try: “Log 0.8 hours reviewing opposing counsel's letter”.`, actions: [] };
         const totH = rows.reduce((a, r) => a + r.h, 0), totF = rows.reduce((a, r) => a + r.f, 0);

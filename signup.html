@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://gzpmeidzfwxhpirymgcz.supabase.co wss://gzpmeidzfwxhpirymgcz.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Create an account · Truynin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="signup">
+<div class="auth-page">
+  <aside class="auth-aside">
+    <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+    <ul>
+      <li><strong>One record per matter</strong><span>Client, court, status, deadlines, tasks, notes, documents and time in one place.</span></li>
+      <li><strong>Six AI agents</strong><span>Drafting, research, document review, deadlines, intake and billing, all working from the case file.</span></li>
+      <li><strong>Private by design</strong><span>Only you can open your workspace. The database enforces it.</span></li>
+    </ul>
+    <p class="foot">Truynin is software for lawyers. It does not provide legal advice.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+      <span class="muted">Already have an account? <a href="login.html">Log in</a></span>
+    </div>
+
+    <form class="auth-form" id="signupForm" novalidate>
+      <h1>Create your account</h1>
+      <p class="sub">Includes a 14-day free trial of Solo. No card required.</p>
+      <div class="alert" id="alert" hidden></div>
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" autofocus>
+      </div>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" autocomplete="new-password" required maxlength="72" aria-describedby="pwReqs">
+          <button type="button" class="pw-toggle" data-toggle="password" aria-controls="password">Show</button>
+        </div>
+        <div class="meter" id="meter" data-score="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <ul class="reqs" id="pwReqs">
+          <li data-rule="length">At least 10 characters</li>
+          <li data-rule="mix">Upper and lower case letters</li>
+          <li data-rule="number">A number or symbol</li>
+          <li data-rule="unique">Not a common password or your email</li>
+        </ul>
+      </div>
+      <div class="field">
+        <label class="checkbox"><input type="checkbox" id="terms" required> <span>I understand Truynin is a tool for legal professionals and that AI output must be reviewed by a licensed attorney.</span></label>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="submit">Create account</button>
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </form>
+
+    <div class="auth-form hidden" id="checkEmail">
+      <h1>Check your email</h1>
+      <p class="sub">We sent a confirmation link to <strong id="sentTo"></strong>. Open it to activate your account, then log in.</p>
+      <div class="alert" id="alert2" hidden></div>
+      <p class="small muted">The link expires in 24 hours. If you don’t see the email, check your spam folder.</p>
+      <button class="btn btn-secondary btn-block" id="resend">Send the link again</button>
+      <p class="auth-switch"><a href="login.html">Go to log in</a></p>
+    </div>
+  </main>
+</div>
+<script src="js/vendor/supabase-2.120.1.js"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-pages.js"></script>
+</body>
+</html>

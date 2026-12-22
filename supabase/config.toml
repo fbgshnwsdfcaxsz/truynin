@@ -1,0 +1,15 @@
+# Edge function settings used by `supabase functions deploy`.
+project_id = "gzpmeidzfwxhpirymgcz"
+
+# Stripe signs webhook requests itself; there is no user JWT to check.
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.billing-checkout]
+verify_jwt = true
+
+[functions.billing-portal]
+verify_jwt = true
+
+[functions.agent]
+verify_jwt = true
