@@ -44,7 +44,7 @@
           <a href="signup.html" class="btn btn-primary btn-lg">Create a free account</a>
           <a href="#product" class="btn btn-secondary btn-lg">See how it works</a>
         </div>
-        <p class="hero-note">Free while in early access. No card required.</p>
+        <p class="hero-note">14-day free trial. No card required.</p>
       </div>
 
       <figure class="preview" aria-label="Example of the Truynin workspace">
@@ -129,7 +129,7 @@
         <li><strong>Accounts</strong><span>Email and password sign-in through Supabase Auth. Passwords are hashed with bcrypt and never stored in plain text. You confirm your email before you can sign in.</span></li>
         <li><strong>Access control</strong><span>Each case is stored with its owner's ID. The database enforces row-level security, so no other user can read or change your cases, even through the API.</span></li>
         <li><strong>In transit</strong><span>All traffic between your browser and the database is encrypted with HTTPS.</span></li>
-        <li><strong>AI processing</strong><span>The current agents run inside your browser. Case text is not sent to an outside AI provider.</span></li>
+        <li><strong>AI processing</strong><span>When you run an agent, the selected case and your message are sent over HTTPS to Anthropic's Claude API to write the answer. Nothing is sent until you run an agent.</span></li>
         <li><strong>Your data, your copy</strong><span>Export every case as a JSON file at any time from Account settings.</span></li>
       </ul>
     </div>
@@ -139,35 +139,36 @@
     <div class="container">
       <div class="section-head">
         <h2>Pricing</h2>
-        <p>Every feature is free while Truynin is in early access. These are the plans we plan to offer afterwards.</p>
+        <p>Every account starts with a 14-day free trial of Solo. No card required. Afterwards, stay on Free or pick a paid plan, and cancel any time.</p>
       </div>
       <div class="plans">
         <div class="plan">
+          <h3>Free</h3>
+          <div class="for">A few matters</div>
+          <div class="price">$0</div>
+          <div class="per">no time limit</div>
+          <ul><li>Up to 3 open cases</li><li>10 AI agent runs a month</li><li>Calendar, tasks and time tracking</li><li>JSON export</li></ul>
+          <a href="signup.html" class="btn btn-secondary btn-block">Create a free account</a>
+        </div>
+        <div class="plan recommended">
+          <div class="tag">Most popular</div>
           <h3>Solo</h3>
           <div class="for">One attorney</div>
           <div class="price">$49</div>
-          <div class="per">per month</div>
-          <ul><li>Up to 50 open cases</li><li>All six AI agents</li><li>Calendar and task tracking</li><li>Email support</li></ul>
-          <a href="signup.html" class="btn btn-secondary btn-block">Start free</a>
-        </div>
-        <div class="plan recommended">
-          <div class="tag">Best for small firms</div>
-          <h3>Firm</h3>
-          <div class="for">2 to 25 users</div>
-          <div class="price">$89</div>
-          <div class="per">per user, per month</div>
-          <ul><li>Unlimited cases</li><li>Shared firm calendar</li><li>Case assignments and roles</li><li>Billing reports</li><li>Priority support</li></ul>
-          <a href="signup.html" class="btn btn-primary btn-block">Start free</a>
+          <div class="per">per month, or $490 a year</div>
+          <ul><li>Up to 50 open cases</li><li>300 AI agent runs a month</li><li>All six AI agents, powered by Claude</li><li>Email support</li></ul>
+          <a href="signup.html" class="btn btn-primary btn-block">Start 14-day free trial</a>
         </div>
         <div class="plan">
-          <h3>Enterprise</h3>
-          <div class="for">Large firms and legal departments</div>
-          <div class="price">Custom</div>
-          <div class="per">annual agreement</div>
-          <ul><li>Single sign-on and audit logs</li><li>Private AI model deployment</li><li>Custom agents and integrations</li><li>Dedicated support contact</li></ul>
-          <a href="#faq" class="btn btn-secondary btn-block">Ask about Enterprise</a>
+          <h3>Pro</h3>
+          <div class="for">Busy practices</div>
+          <div class="price">$99</div>
+          <div class="per">per month, or $990 a year</div>
+          <ul><li>Unlimited cases</li><li>1,000 AI agent runs a month</li><li>All six AI agents, powered by Claude</li><li>Priority support</li></ul>
+          <a href="signup.html" class="btn btn-secondary btn-block">Start 14-day free trial</a>
         </div>
       </div>
+      <p class="muted small plans-note">Prices in USD. Payments are handled by Stripe. Need several seats or one invoice for your firm? Contact us.</p>
     </div>
   </section>
 
@@ -177,7 +178,9 @@
       <div class="faq">
         <details><summary>Does Truynin give legal advice?</summary><p>No. Truynin is software for lawyers. Agent output is a starting draft, and a licensed attorney must review it before it is relied on or sent to anyone.</p></details>
         <details><summary>Who can see my cases?</summary><p>Only you. Every case is tied to your account, and the database refuses requests for cases that belong to someone else.</p></details>
-        <details><summary>Do the AI agents send my case text to a third party?</summary><p>No. The agents in this version run in your browser using built-in rules and templates. If we connect a hosted language model later, it will be opt-in and explained before you turn it on.</p></details>
+        <details><summary>Do the AI agents send my case text to a third party?</summary><p>Only when you run an agent. The case you selected and your message go to Anthropic's Claude API, which writes the answer. If you choose no case, only your message is sent.</p></details>
+        <details><summary>What counts as an AI agent run?</summary><p>Each message you send to an agent is one run. Your plan includes a number of runs each calendar month: 10 on Free, 300 on Solo and 1,000 on Pro. If you run out, the agents fall back to a basic built-in assistant until next month or until you upgrade.</p></details>
+        <details><summary>What happens if I cancel or downgrade?</summary><p>You keep every case. On the Free plan you can still open, edit and export all of them; you just can't have more than 3 open cases at once.</p></details>
         <details><summary>Which practice areas are supported?</summary><p>Litigation, employment, family, criminal defense, corporate, real estate, intellectual property, immigration, estate planning and personal injury.</p></details>
         <details><summary>I forgot my password. What do I do?</summary><p>Use “Forgot password?” on the log-in page. We'll email you a link to set a new one.</p></details>
         <details><summary>Can I take my data with me?</summary><p>Yes. Account settings has an export button that downloads all of your cases, deadlines, tasks, notes, documents and time entries as one JSON file.</p></details>

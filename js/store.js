@@ -23,7 +23,7 @@ const Store = (function () {
   function clean(input) {
     const c = input && typeof input === 'object' ? input : {};
     const out = {
-      id: /^[A-Za-z0-9_-]{1,64}$/.test(c.id) ? c.id : uid(),
+      id: typeof c.id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(c.id) ? c.id : uid(),
       title: str(c.title, 200) || 'Untitled case',
       client: str(c.client, 200), caseNumber: str(c.caseNumber, 100),
       area: AREAS.includes(c.area) ? c.area : 'Litigation',
@@ -89,12 +89,15 @@ const Store = (function () {
   let sb = null, userId = null;
   let cases = [];
   const dirty = new Set(), removed = new Set();
+  const blocked = new Set(); // cases the plan limit kept from saving
+  const isLimit = err => /PLAN_LIMIT/.test((err && err.message) || '');
   let timer = null, flushing = false, status = 'saved';
   const statusListeners = [];
 
   function setStatus(s) { status = s; statusListeners.forEach(fn => fn(s)); }
   function schedule(delay) { clearTimeout(timer); timer = setTimeout(flush, delay == null ? 500 : delay); }
   function touch(id) { dirty.add(id); removed.delete(id); setStatus('saving'); schedule(); }
+  function retryBlocked() { blocked.forEach(id => { if (getCase(id)) dirty.add(id); }); blocked.clear(); if (dirty.size) { setStatus('saving'); schedule(0); } }
 
   async function flush() {
     if (flushing) { schedule(300); return; }
@@ -107,7 +110,17 @@ const Store = (function () {
         const rows = up.map(getCase).filter(Boolean).map(c => ({ user_id: userId, id: c.id, data: c }));
         if (rows.length) {
           const { error } = await sb.from('cases').upsert(rows, { onConflict: 'user_id,id' });
-          if (error) throw error;
+          if (error && isLimit(error)) {
+            // The plan's open-case limit refused at least one row. Save the rest
+            // one by one and hold back the refused ones until the user upgrades.
+            for (const row of rows) {
+              const r = await sb.from('cases').upsert([row], { onConflict: 'user_id,id' });
+              if (r.error && isLimit(r.error)) blocked.add(row.id);
+              else if (r.error) throw r.error;
+              else blocked.delete(row.id);
+            }
+          } else if (error) throw error;
+          else rows.forEach(r => blocked.delete(r.id));
         }
       }
       if (del.length) {
@@ -115,7 +128,7 @@ const Store = (function () {
         if (error) throw error;
       }
       flushing = false;
-      if (dirty.size || removed.size) flush(); else setStatus('saved');
+      if (dirty.size || removed.size) flush(); else setStatus(blocked.size ? 'limit' : 'saved');
     } catch (err) {
       up.forEach(id => { if (!removed.has(id)) dirty.add(id); });
       del.forEach(id => { if (!dirty.has(id)) removed.add(id); });
@@ -162,8 +175,11 @@ const Store = (function () {
       if (!('status' in fields) || Object.keys(fields).length > 1) log(c, 'Case details edited');
       touch(c.id);
     },
+    blockedCount: () => blocked.size,
+    retryBlocked,
     deleteCase(id) {
       cases = cases.filter(c => c.id !== id);
+      blocked.delete(id);
       dirty.delete(id); removed.add(id); setStatus('saving'); schedule(0);
     },
 
@@ -209,6 +225,6 @@ const Store = (function () {
       });
       return { added, updated };
     },
-    deleteAll() { cases.forEach(c => { dirty.delete(c.id); removed.add(c.id); }); cases = []; setStatus('saving'); schedule(0); }
+    deleteAll() { blocked.clear(); cases.forEach(c => { dirty.delete(c.id); removed.add(c.id); }); cases = []; setStatus('saving'); schedule(0); }
   };
 })();

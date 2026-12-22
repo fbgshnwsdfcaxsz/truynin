@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Truynin Workspace — Cases &amp; AI Agents</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://gzpmeidzfwxhpirymgcz.supabase.co wss://gzpmeidzfwxhpirymgcz.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <title>Workspace · Truynin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a href="index.html" class="logo"><span class="logo-mark">T</span> Truynin</a>
-    <nav class="side-nav">
-      <button data-route="dashboard"><span class="ico">🏠</span> Dashboard</button>
-      <button data-route="cases"><span class="ico">📁</span> Cases</button>
-      <button data-route="agents"><span class="ico">🤖</span> AI Agents</button>
-      <button data-route="calendar"><span class="ico">📅</span> Calendar</button>
+<div class="boot" id="boot"><span>Loading your workspace…</span></div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+    <nav aria-label="Workspace">
+      <a class="side-link" href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a class="side-link" href="#/cases" data-nav="cases">Cases</a>
+      <a class="side-link" href="#/agents" data-nav="agents">AI agents</a>
+      <a class="side-link" href="#/calendar" data-nav="calendar">Calendar</a>
     </nav>
-    <div class="side-section">Data</div>
-    <nav class="side-nav">
-      <button id="exportBtn"><span class="ico">⬇️</span> Export JSON</button>
-      <button id="importBtn"><span class="ico">⬆️</span> Import JSON</button>
-      <button id="resetBtn"><span class="ico">↺</span> Reset demo data</button>
+    <div class="side-group">Account</div>
+    <nav aria-label="Account">
+      <a class="side-link" href="#/billing" data-nav="billing">Plan &amp; billing</a>
+      <a class="side-link" href="#/settings" data-nav="settings">Settings &amp; data</a>
     </nav>
-    <input type="file" id="importFile" accept="application/json" class="hidden">
-    <div class="sidebar-foot">
-      Demo mode — data is saved only in this browser.<br><a href="index.html">← Back to website</a>
+    <div class="side-plan" id="sidePlan"></div>
+    <div class="side-user">
+      <div class="email" id="userEmail"></div>
+      <div class="sync" id="sync"><span class="dot"></span> <span id="syncText">Saved</span></div>
+      <button class="btn btn-quiet btn-sm" id="logout" style="margin:8px 0 0 -11px">Log out</button>
     </div>
   </aside>
 
   <div class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:.6rem">
-        <button class="btn btn-ghost btn-sm mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
-        <h1 id="pageTitle">Dashboard</h1>
-      </div>
-      <div class="topbar-actions">
-        <button class="btn btn-ghost btn-sm hide-sm" data-route="agents">🤖 Ask an agent</button>
-        <button class="btn btn-primary btn-sm" id="newCaseBtn">+ New case</button>
-      </div>
-    </header>
-    <div class="demo-banner">⚖️ Demo workspace: AI agents run locally on built-in rules. Outputs are drafts, not legal advice — always review before use.</div>
-    <main class="view" id="view"></main>
+    <div class="mobile-bar">
+      <a href="index.html" class="brand"><span class="brand-mark">T</span><span class="brand-name">Truynin</span></a>
+      <button class="btn btn-secondary btn-sm" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+    </div>
+    <div class="notice" id="planNotice" hidden></div>
+    <header class="page-head" id="pageHead"></header>
+    <main class="content" id="view"></main>
   </div>
 </div>
 
 <div id="modalRoot"></div>
 
+<script src="js/vendor/supabase-2.120.1.js"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/store.js"></script>
+<script src="js/billing.js"></script>
 <script src="js/agents.js"></script>
 <script src="js/app.js"></script>
 </body>
